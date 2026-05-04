@@ -61,6 +61,8 @@ COL_INPUT = 3           # Column C - Input (Singlish text)
 COL_EXPECTED = 4        # Column D - Expected Output (Sinhala text)
 COL_ACTUAL = 5          # Column E - Actual Output (filled by automation)
 COL_STATUS = 6          # Column F - Status (PASS/FAIL)
+COL_INPUT_TYPES = 7     # Column G - Singlish input types covered
+COL_EVIDENCE = 8        # Column H - Evidence or rationale for input type
 
 # The row where test data starts (row 1 = header)
 DATA_START_ROW = 2

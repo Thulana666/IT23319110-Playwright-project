@@ -24,8 +24,9 @@ import sys
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
-from excel_utils import read_test_cases, write_result
+from excel_utils import read_test_cases, write_result, write_classification, ensure_headers
 from automation import TransliterationAutomation
+from input_classifier import classify_input, format_classifications
 
 
 def parse_arguments() -> argparse.Namespace:
@@ -137,6 +138,10 @@ def main() -> None:
 
     print(f"   Found {len(test_cases)} test case(s).\n")
 
+    # Step 3.5: Ensure columns G & H headers exist
+    ensure_headers(excel_path)
+    print("[INFO] Ensured columns G & H headers are present.\n")
+
     # Step 4: Run automation
     results = []
 
@@ -174,7 +179,15 @@ def main() -> None:
 
             # Step 5: Write result back to Excel immediately
             write_result(excel_path, row_number, actual_output, status)
-            print(f"   [SAVED] Result saved to Excel (Row {row_number})\n")
+
+            # Step 6: Classify the input and write to columns G & H
+            classifications = classify_input(input_text)
+            input_types_str, evidence_str = format_classifications(classifications)
+            write_classification(excel_path, row_number, input_types_str, evidence_str)
+
+            type_count = len(classifications)
+            print(f"   [CLASSIFIED] {type_count} input type(s) identified")
+            print(f"   [SAVED] Result + classification saved to Excel (Row {row_number})\n")
 
             # Store result for summary
             results.append({
